@@ -6,6 +6,7 @@ from src.config import settings
 from src.db import init_db, close_db
 from src.domain.models import MessageDocument, SchedulePolicyDocument, OutboundReplyDocument
 from src.interfaces.webhooks.routers import router as webhook_router
+from src.interfaces.api.routers import router as api_router
 
 logging.basicConfig(
     level=logging.DEBUG if settings.DEBUG else logging.INFO,
@@ -29,6 +30,7 @@ app = FastAPI(
 )
 
 app.include_router(webhook_router)
+app.include_router(api_router)
 
 app.add_middleware(
     CORSMiddleware,
