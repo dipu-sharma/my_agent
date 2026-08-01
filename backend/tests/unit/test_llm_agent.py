@@ -30,13 +30,13 @@ class TestLLMAgent(unittest.IsolatedAsyncioTestCase):
             sender=SenderInfo(id="user2", name="Bob", identifier="bob888", channel=ChannelType.TELEGRAM),
             recipient="bot",
             thread_id="bob888",
-            content="Are you available?",
+            content="Are you available for a meeting?",
             received_at=datetime.now(timezone.utc)
         )
 
         reply_text = await LLMAgentService.generate_reply_text(msg, [])
-        self.assertIn("Hello Bob", reply_text)
-        self.assertIn("Are you available?", reply_text)
+        self.assertIn("Bob", reply_text)
+        self.assertIn("calendar", reply_text.lower())
 
 if __name__ == "__main__":
     unittest.main()

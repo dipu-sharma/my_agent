@@ -1,2 +1,21 @@
-# Added by code-review-graph
+# Environments and Secrets
+.env
+*.env
+backend/.env
+frontend/.env
+
+# Node & Nuxt
+node_modules/
+.nuxt/
+.output/
+dist/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.pytest_cache/
+
+# Code Review Graph
 .code-review-graph/

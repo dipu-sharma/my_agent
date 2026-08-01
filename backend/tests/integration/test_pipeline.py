@@ -11,10 +11,13 @@ class TestE2EPipeline(unittest.IsolatedAsyncioTestCase):
 
     async def asyncSetUp(self):
         await init_db(document_models=[MessageDocument, SchedulePolicyDocument, OutboundReplyDocument])
-        # Clear test database collections
+        # Clear test database collections & Redis keys
         await MessageDocument.delete_all()
         await SchedulePolicyDocument.delete_all()
         await OutboundReplyDocument.delete_all()
+        from src.db import db
+        if db.redis:
+            await db.redis.flushdb()
 
     async def asyncTearDown(self):
         await close_db()
